@@ -2,14 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.firebaseio.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Enquete</title>
   <meta name="theme-color" content="#0b0b10">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261021a">
+  <link rel="stylesheet" href="style.css?v=20261204a">
 </head>
 <body class="enquete">
   <div class="fundo" aria-hidden="true"><div class="fundo-brilho"></div><div class="fundo-linhas"></div></div>
@@ -50,7 +48,16 @@
     </section>
   </main>
 
+  <footer class="rodape rodape-enq">
+    <a class="assinatura" href="https://mileumalinhas.com.br" rel="noopener" aria-label="Site feito pela Mil e Uma Linhas!, por RTJ">
+      <img src="img/marca/cromo-m1l.webp" width="1000" height="431" alt="M1L!" loading="lazy" decoding="async">
+      <span class="assinatura-barra" aria-hidden="true"></span>
+      <span class="rtj-vivo"><img src="img/marca/rtj.svg" width="76" height="46" alt="RTJ" loading="lazy" decoding="async"></span>
+    </a>
+  </footer>
+
   <script src="config.js?v=20261020b"></script>
-  <script src="enquete.js?v=20261021b"></script>
+  <script src="enquete.js?v=20261204a"></script>
+  <script src="assinatura.js?v=20261204a" defer></script>
 </body>
 </html>

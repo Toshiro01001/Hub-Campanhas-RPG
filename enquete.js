@@ -37,7 +37,7 @@
   const E = ENQUETES[id] || ENQUETES['ecos-horror'];
   const CAMINHO = `hub/enquetes/${E.no}/votos`;
   const CHAVE_LOCAL = `hub-enquete-${E.no}`;
-  const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const SDK = 'vendor/firebase/'; // cópia local do Firebase 10.12.2: a página não baixa programa de outro endereço
   const CAMPOS = E.perguntas.map(p => p.campo);
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ls = {

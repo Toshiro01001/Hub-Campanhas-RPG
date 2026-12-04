@@ -1,64 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Campanhas de RPG</title>
   <meta name="description" content="Menu principal das campanhas de RPG: escolha a campanha e entre.">
-  <meta name="theme-color" content="#0b0b10">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261021a">
+  <meta name="theme-color" content="#050608">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Campanhas de RPG">
+  <meta property="og:description" content="Menu principal das campanhas de RPG: escolha a campanha e entre.">
+  <meta property="og:url" content="https://toshiro01001.github.io/Hub-Campanhas-RPG/">
+  <meta property="og:image" content="https://toshiro01001.github.io/Hub-Campanhas-RPG/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-DOw4OEwH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dn2GM6t4.css">
 </head>
-<body class="menu">
-  <div class="fundo" aria-hidden="true"><div class="fundo-brilho"></div><div class="fundo-linhas"></div></div>
-
-  <header class="topo">
-    <div class="topo-marca">
-      <img src="img/favicon.svg" alt="" width="34" height="34">
-      <div>
-        <p class="topo-kicker">Menu principal</p>
-        <h1>Campanhas de RPG</h1>
-      </div>
-    </div>
-    <button type="button" class="btn-som" id="btnSom" aria-pressed="false" title="Som do menu" aria-label="Som do menu">🔇<span class="som-txt"> Som</span></button>
-  </header>
-
-  <main class="palco">
-    <section class="lista" aria-labelledby="tituloLista">
-      <h2 id="tituloLista" class="lista-titulo">Selecione a campanha</h2>
-      <nav class="grade" id="grade" aria-label="Campanhas"></nav>
-      <p class="dica-teclas" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> escolher · <kbd>Enter</kbd> entrar</p>
-    </section>
-
-    <aside class="detalhe" id="detalhe" aria-live="polite">
-      <div class="detalhe-arte"><img id="dImg" src="" alt=""></div>
-      <p class="detalhe-estado" id="dEstado"></p>
-      <h2 class="detalhe-nome" id="dNome"></h2>
-      <p class="detalhe-sub" id="dSub"></p>
-      <ul class="detalhe-info" id="dInfo"></ul>
-      <p class="detalhe-desc" id="dDesc"></p>
-      <a class="detalhe-btn" id="dBtn" href="#"></a>
-    </aside>
-  </main>
-
-  <div class="abertura" id="abertura" hidden>
-    <div class="abertura-caixa">
-      <img src="img/favicon.svg" alt="" width="64" height="64">
-      <p class="abertura-kicker">Menu principal</p>
-      <p class="abertura-titulo">Campanhas de RPG</p>
-      <p class="abertura-pisca" id="aberturaTexto">Pressione qualquer tecla</p>
-      <button type="button" class="abertura-mudo" id="aberturaMudo">Entrar sem som</button>
-    </div>
+<body>
+  <div id="raiz">
+    <main class="espera">
+      <h1>Campanhas de RPG</h1>
+      <p>Menu principal das campanhas. Escolha a campanha e entre.</p>
+      <noscript><p>O menu precisa de JavaScript ligado.</p></noscript>
+    </main>
   </div>
-
-  <footer class="rodape">
-    <span id="contagem"></span>
-  </footer>
-
-  <script src="dados.js?v=20261021b"></script>
-  <script src="app.js?v=20261021b"></script>
+  <script src="./dados.js"></script>
 </body>
 </html>

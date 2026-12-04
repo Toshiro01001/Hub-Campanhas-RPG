@@ -1,3 +1,5 @@
+/* Este arquivo veste só a página da enquete. O menu principal usa o estilo compilado em assets/. */
+@font-face { font-family: 'Archivo'; src: url('fonts/archivo-latin-variable.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 /* style.css · menu principal das campanhas + página da enquete */
 :root {
   --c: #e8c33a;          /* cor da campanha selecionada (muda pelo app.js) */
@@ -7,8 +9,8 @@
   --txt2: #a9a8a2;
   --borda: rgba(255, 255, 255, .12);
   --vidro: rgba(14, 14, 20, .72);
-  --titulo: 'Oswald', 'Arial Narrow', Impact, sans-serif;
-  --corpo: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --titulo: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --corpo: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -322,3 +324,13 @@ body.enquete { --ct: #ffffff; }
   .enq-cab img { width: 96px; height: 96px; }
   .enq-cab h1 { font-size: 36px; }
 }
+
+/* assinatura M1L! | RTJ */
+.rodape-enq { display: flex; justify-content: center; padding: 28px 16px max(22px, env(safe-area-inset-bottom)); }
+.assinatura { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 6px 12px; border-radius: 2px; background: rgba(4, 5, 6, .6); text-decoration: none; }
+.assinatura > img { height: 30px; width: auto; }
+.assinatura-barra { width: 1px; height: 26px; background: #38424c; }
+.assinatura .rtj-vivo img { height: 20px; width: auto; display: block; }
+.rtj-vivo { position: relative; display: inline-block; line-height: 0; touch-action: pan-y; }
+.rtj-vivo canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: url('img/marca/rtj.svg') center / 100% 100% no-repeat; mask: url('img/marca/rtj.svg') center / 100% 100% no-repeat; }
+.rtj-vivo.rtj-on img { visibility: hidden; }

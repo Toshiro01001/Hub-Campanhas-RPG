@@ -1,49 +1,66 @@
 # Menu de Campanhas de RPG
 
-Site estático (GitHub Pages) que funciona como o "menu principal" das campanhas: cada campanha é um quadro com nome e símbolo. Clicou, entrou.
+O menu principal das minhas campanhas de RPG: cada campanha é uma carta numa sala escura, com a música dela. Escolheu, entrou.
+
+![A Sala das Campanhas no computador](docs/sala.jpg)
+
+| Abertura | Celular |
+|---|---|
+| ![Abertura em tela de tubo](docs/abertura.jpg) | ![A sala no celular](docs/celular.jpg) |
 
 ## Como funciona
 
-- **index.html + app.js**: monta os quadros a partir de `dados.js`.
-  - Abertura "Pressione qualquer tecla" / "Toque para começar": o navegador só libera som depois de um gesto, então a tela de abertura existe para destravar a música. "Entrar sem som" desliga o som (lembrado neste aparelho); com o som desligado, a abertura não aparece.
-  - Computador: mouse em cima de um quadro = fundo, painel da direita e **música da campanha**; tirou o mouse, a música para (fade). Em cima do painel da direita a música continua. Clique entra direto.
-  - Celular: 1º toque seleciona o quadro e toca a música (aparece "Toque de novo para jogar ▸"); 2º toque no mesmo quadro entra. Tocar fora dos quadros para a música.
-  - Teclado: setas/Tab escolhem (e tocam a música); Enter entra.
-  - Cada música volta de onde parou; o quadro que está tocando mostra um equalizador no canto.
-  - Quadros "Em breve" e "Finalizada" sem site não têm link nenhum (são `div`, não `a`): ao clicar, só balançam.
-  - Botão 🔊/🔇 no topo liga e desliga música e efeitos (lembrado neste aparelho, chave `hub-som`).
-  - O site lembra a última campanha selecionada neste aparelho (`localStorage`, chave `hub-ultima`).
-- **musica/**: uma faixa por campanha (MP3 96 kbps, volume igualado). Trocar a música = substituir o arquivo com o mesmo nome, ou mudar o campo `musica` no `dados.js`.
-- **dados.js**: a lista das campanhas. Para trocar nome, cor, link, estado ou as linhas de informação (`info`: sistema, lugar, ano), edite só ele.
-  - No computador as linhas de `info` aparecem no painel da direita; no celular e no tablet, dentro do próprio quadro.
-  - A ordem dos quadros é a ordem da lista.
-  - `estado: 'jogar'` abre `url`; `'enquete'` abre a página da enquete; `'breve'` mostra "Em Breve..." sem link; `'finalizada'` mostra o selo "Finalizada" sem link (campanha encerrada que não tem site).
-  - `emBreve: true` (opcional): faixa "Em Breve..." num quadro que já tem site, sem tirar o link (é o caso de Crowsrest). Para tirar o link também, troque `estado` para `'breve'`.
-  - `descricao` (opcional): uma frase sobre a campanha, abaixo das linhas de `info`.
-  - Quando Brasas, As Crônicas da Lua ou Os Outros ficarem prontas: troque `estado` para `'jogar'` e acrescente `url`.
-- **enquete.html + enquete.js**: uma página só para todas as enquetes; o `?e=` do endereço escolhe qual abre.
-  - `enquete.html?e=ecos-horror`: Ecos do Horror (sistema de RPG e reboot). Sem `?e=`, abre esta.
-  - `enquete.html?e=os-outros`: Os Outros, campanha finalizada (querem uma continuação?).
-  - Nova enquete: um item em `ENQUETES` (enquete.js) + o bloco dela em `regras-firebase-hub.json`.
-  - Com Firebase configurado: login anônimo, um voto por navegador, dá para mudar o voto, resultado ao vivo depois de votar.
-  - Sem Firebase (`config.js` com `null`): modo local, o voto fica só no aparelho de quem votou.
-- **img/**: símbolos em SVG (`acf.svg` é o Sigilo do Eco; `crowsrest.svg` é o selo do Xerife; os demais são novos).
+- **Abertura.** O navegador só libera som depois de um gesto, então o site abre numa tela de tubo com "Pressione qualquer tecla" (no celular, "Toque para começar"). "Entrar sem som" desliga o som e isso fica lembrado neste aparelho; com o som desligado a abertura não aparece.
+- **A sala.** As cartas ficam em roda sobre um espelho d'água, com brasas no ar. A carta da frente é a campanha escolhida: a sala pega a cor dela, a música dela toca e o painel mostra sistema, lugar e ano.
+  - Para trocar de campanha: arraste a roda, use as setas do teclado, os pontos ou as setas da tela, ou clique numa carta do lado.
+  - Para entrar: clique na carta da frente, no botão "Jogar" (ou "Votar") ou aperte Enter. Campanha "Em breve" ou "Finalizada" sem site não leva a lugar nenhum: o painel só balança.
+- **A lista.** É a versão parada, com as campanhas em quadros. Ela entra sozinha quando o aparelho não tem WebGL, quando "reduzir movimento" está ligado ou quando a sala fica lenta (a escolha fica guardada por 7 dias). O botão "Lista" / "Sala" no topo troca na hora. Na lista, pelo celular, o 1º toque escolhe a campanha e toca a música e o 2º toque entra.
+- **Som.** O botão do topo liga e desliga música e efeitos (lembrado neste aparelho, chave `hub-som`). Cada música volta de onde parou. O site lembra a última campanha escolhida (chave `hub-ultima`).
 
-## Configurar o Firebase da enquete
+## Arquivos
 
-1. Firebase Console → criar projeto (sugestão: `hub-rpg`; separado de Crowsrest e da Planta).
-2. Build → Realtime Database → criar banco.
-3. Aba Regras → colar o conteúdo de `regras-firebase-hub.json` → Publicar.
-4. Build → Authentication → Sign-in method → ativar **Anônimo**.
-5. Authentication → Settings → Domínios autorizados → adicionar `toshiro01001.github.io`.
-6. Configurações do projeto → Seus apps → app Web → copiar o `firebaseConfig` para `config.js` (precisa ter `databaseURL`).
+| Arquivo | Para que serve |
+|---|---|
+| `dados.js` | A lista das campanhas. Para trocar nome, cor, link, estado, música ou as linhas de informação, edite só ele. A ordem das cartas é a ordem da lista |
+| `index.html`, `assets/` | O menu, já compilado (React e three.js). Não edite à mão |
+| `fonts/` | A letra Archivo, servida do próprio site |
+| `img/` | Os símbolos das campanhas em SVG e, em `img/marca/`, a assinatura M1L! e RTJ |
+| `musica/` | Uma faixa por campanha (MP3). Trocar a música = substituir o arquivo com o mesmo nome |
+| `enquete.html`, `enquete.js`, `style.css`, `config.js` | A página das enquetes. O `?e=` do endereço escolhe qual abre |
+| `vendor/firebase/` | Cópia local do Firebase, usada só pela enquete |
+| `assinatura.js` | O RTJ vivo da assinatura na página da enquete |
+| `licencas/` | As licenças das bibliotecas e da fonte |
 
-Para zerar uma enquete: Realtime Database → apagar o nó `hub/enquetes/ecosDoHorror/votos` ou `hub/enquetes/osOutros/votos`.
+Campos do `dados.js`: `estado: 'jogar'` abre `url`; `'enquete'` abre a página da enquete; `'breve'` e `'finalizada'` não têm link. `emBreve: true` põe o selo "Em breve" numa campanha que já tem site, sem tirar o link. `selo`, `estadoTexto`, `botao`, `subtitulo` e `descricao` são opcionais.
+
+## De onde vem o menu compilado
+
+A fonte do menu fica no meu repositório privado `mil-e-uma-linhas-conteudo`, em `vitrines-fonte/hub-campanhas/`. Lá, `node publicar.mjs` compila e copia `index.html`, `assets/`, `fonts/`, `img/marca/` e `og.jpg` para cá. O comando não mexe em `dados.js`, nas músicas, nos símbolos nem na enquete.
+
+A sala parte da seção Mirror Hall, do GetLayers, e o brilho da carta da frente vem da Holo Trading Card, do ProfitizeBuild. A abertura em tela de tubo e as brasas são programas meus.
+
+Para testar a sala num computador lento, abra o site com `?sala=1` no endereço: ela fica ligada mesmo que o fiscal de fluidez quisesse passar para a lista.
+
+## Enquetes
+
+- `enquete.html?e=ecos-horror`: Ecos do Horror (sistema de RPG e reboot). Sem `?e=`, abre esta.
+- `enquete.html?e=os-outros`: Os Outros, campanha finalizada (querem uma continuação?).
+- Nova enquete: um item em `ENQUETES` (enquete.js) e o bloco dela nas regras do Realtime Database, no console do Firebase.
+- Com Firebase configurado: login anônimo, um voto por navegador, dá para mudar o voto, resultado ao vivo depois de votar.
+- Sem Firebase (`config.js` com `null`): modo local, o voto fica só no aparelho de quem votou.
+
+Para zerar uma enquete: Realtime Database, apagar o nó `hub/enquetes/ecosDoHorror/votos` ou `hub/enquetes/osOutros/votos`.
+
+## Segurança
+
+- As duas páginas têm política de segurança (CSP): só carregam programa, estilo, fonte e imagem do próprio site. A enquete conversa só com o Firebase.
+- A chave do Firebase em `config.js` é pública por natureza. Quem protege os votos são as regras do Realtime Database e o login anônimo.
+- Nenhuma fonte ou biblioteca vem de outro endereço.
 
 ## Limites conhecidos
 
 - "Um voto por navegador": quem abrir em aba anônima ou em outro aparelho vota de novo. O nome é declarado pela própria pessoa.
-- As fontes vêm do Google Fonts; sem internet, o site usa fontes do sistema.
+- As regras do Firebase publicadas não estão guardadas neste repositório.
 
 ---
 
